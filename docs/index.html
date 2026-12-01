@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finanzas para programadores: teoría para el aula</title>
+<meta name="description" content="Teoría financiera y trampas del Machine Learning en finanzas, con notebook práctico para FP.">
+<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+  :root { --texto:#1f2328; --suave:#59636e; --borde:#d1d9e0; --fondo-alt:#f6f8fa; --acento:#2a6fdb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --texto:#e6edf3; --suave:#9198a1; --borde:#3d444d; --fondo-alt:#151b23; --acento:#4c8df6; }
+    body { background:#0d1117; }
+    img { background:#fff; border-radius:6px; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--texto); }
+  header { border-bottom:1px solid var(--borde); background:var(--fondo-alt); }
+  .barra { max-width:860px; margin:0 auto; padding:14px 20px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .barra strong { margin-right:auto; }
+  .boton { display:inline-block; padding:6px 12px; border:1px solid var(--borde); border-radius:6px; text-decoration:none; color:var(--texto); font-size:15px; }
+  .boton.principal { background:var(--acento); border-color:var(--acento); color:#fff; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 60px; }
+  h1 { font-size:2rem; line-height:1.25; }
+  h2 { margin-top:2.4em; padding-bottom:.3em; border-bottom:1px solid var(--borde); }
+  a { color:var(--acento); }
+  table { border-collapse:collapse; width:100%; margin:1em 0; font-size:15px; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--borde); padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--fondo-alt); }
+  code { background:var(--fondo-alt); padding:.1em .35em; border-radius:4px; font-size:.9em; }
+  blockquote { margin:1em 0; padding:.4em 1em; border-left:4px solid var(--acento); background:var(--fondo-alt); color:var(--suave); }
+  img { max-width:100%; height:auto; }
+  .math { overflow-x:auto; }
+  footer { max-width:860px; margin:0 auto; padding:20px; color:var(--suave); font-size:14px; border-top:1px solid var(--borde); }
+</style>
+</head>
+<body>
+<header><div class="barra">
+  <strong>Finanzas y Machine Learning</strong>
+  <a class="boton principal" href="https://colab.research.google.com/github/rbarrenago/finanzas-ml/blob/main/notebooks/inversion_y_machine_learning.ipynb">Abrir el notebook en Colab</a>
+  <a class="boton" href="https://github.com/rbarrenago/finanzas-ml/blob/main/notebooks/inversion_y_machine_learning.ipynb">Ver el notebook</a>
+  <a class="boton" href="https://github.com/rbarrenago/finanzas-ml">Repositorio</a>
+</div></header>
+<main>
+<h1 id="finanzas-para-programadores-teoría-para-el-aula">Finanzas para programadores: teoría para el aula</h1>
+<p>Material de apoyo para el notebook <a href="https://github.com/rbarrenago/finanzas-ml/blob/main/notebooks/inversion_y_machine_learning.ipynb"><code>inversion_y_machine_learning.ipynb</code></a>.</p>
+<h2 id="índice">Índice</h2>
+<ul>
+<li><a href="#introducción">Introducción</a></li>
+<li><a href="#unidad-1-ahorro-inflación-e-interés-compuesto">Unidad 1. Ahorro, inflación e interés compuesto</a></li>
+<li><a href="#unidad-2-los-activos-básicos-efectivo-bonos-y-acciones">Unidad 2. Los activos básicos: efectivo, bonos y acciones</a></li>
+<li><a href="#unidad-3-índices-fondos-de-inversión-fondos-indexados-y-etfs">Unidad 3. Índices, fondos de inversión, fondos indexados y ETFs</a></li>
+<li><a href="#unidad-4-los-costes-y-su-efecto-compuesto">Unidad 4. Los costes y su efecto compuesto</a></li>
+<li><a href="#unidad-5-medir-el-riesgo-volatilidad-caídas-y-comportamiento">Unidad 5. Medir el riesgo: volatilidad, caídas y comportamiento</a></li>
+<li><a href="#unidad-6-aportaciones-periódicas-o-invertir-de-golpe">Unidad 6. Aportaciones periódicas o invertir de golpe</a></li>
+<li><a href="#unidad-7-diversificación-asignación-de-activos-y-rebalanceo">Unidad 7. Diversificación, asignación de activos y rebalanceo</a></li>
+<li><a href="#unidad-8-incertidumbre-y-simulación-monte-carlo">Unidad 8. Incertidumbre y simulación Monte Carlo</a></li>
+<li><a href="#unidad-9-se-puede-predecir-el-mercado-las-trampas-del-ml-en-finanzas">Unidad 9. ¿Se puede predecir el mercado? Las trampas del ML en finanzas</a></li>
+<li><a href="#unidad-10-volatilidad-agrupada-y-gestión-del-riesgo">Unidad 10. Volatilidad agrupada y gestión del riesgo</a></li>
+<li><a href="#unidad-11-fiscalidad-básica-para-un-residente-en-gipuzkoa">Unidad 11. Fiscalidad básica para un residente en Gipuzkoa</a></li>
+<li><a href="#glosario-trilingüe">Glosario trilingüe</a></li>
+<li><a href="#propuesta-de-sesiones-y-fuentes">Propuesta de sesiones y fuentes</a></li>
+</ul>
+<h2 id="introducción">Introducción</h2>
+<p>Este documento da la teoría financiera mínima para que el alumnado entienda el contexto del notebook <code>inversion_y_machine_learning.ipynb</code>. Cada unidad explica un concepto, lo ilustra con un ejemplo numérico y señala la parte del notebook donde se ve con datos reales.</p>
+<p><strong>Por qué en una asignatura de Machine Learning.</strong> Las finanzas son un dominio con datos abundantes y gratuitos, mucho ruido y poca señal. Eso las convierte en el mejor laboratorio para enseñar las trampas del ML: fuga de información, validación temporal, sobreajuste y comparación honesta con un baseline. De paso, el alumnado adquiere educación financiera que le servirá toda la vida.</p>
+<p><strong>Cómo usarlo.</strong> Las unidades 1 a 8 son finanzas puras y se pueden explicar sin programar. Las unidades 9 y 10 conectan con el ML. La unidad 11 adapta la fiscalidad a Gipuzkoa. Al final hay un glosario trilingüe y una propuesta de sesiones.</p>
+<table>
+<thead>
+<tr>
+<th>Unidad</th>
+<th>Concepto</th>
+<th>Notebook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Ahorro, inflación e interés compuesto</td>
+<td>Parte A</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Efectivo, bonos y acciones</td>
+<td>Parte B.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Índices, fondos y ETFs</td>
+<td>Parte 0.2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Los costes</td>
+<td>Parte A.1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Medir el riesgo</td>
+<td>Parte A.2</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Aportaciones periódicas o de golpe</td>
+<td>Parte A.3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Diversificación y rebalanceo</td>
+<td>Parte B.1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Incertidumbre y Monte Carlo</td>
+<td>Parte B.2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>¿Se puede predecir el mercado?</td>
+<td>Parte C</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Volatilidad y gestión del riesgo</td>
+<td>Parte D</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Fiscalidad en Gipuzkoa</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Material educativo. No es asesoramiento financiero ni una recomendación de compra de ningún producto. Las cifras históricas son aproximadas y las rentabilidades pasadas no garantizan las futuras.</p>
+</blockquote>
+<h2 id="unidad-1-ahorro-inflación-e-interés-compuesto">Unidad 1. Ahorro, inflación e interés compuesto</h2>
+<p><strong>Idea clave:</strong> el dinero quieto pierde valor por la inflación, y el dinero invertido crece de forma exponencial gracias al interés compuesto.</p>
+<p><strong>Inflación.</strong> Es la subida general de precios. El Banco Central Europeo intenta mantenerla cerca del 2 % anual. Con un 2 % de inflación, 10.000 € guardados en un cajón compran dentro de 20 años lo que hoy compran unos 6.700 €.</p>
+<p><strong>Interés compuesto.</strong> Cada año ganas rentabilidad sobre el capital y también sobre lo ganado los años anteriores. Es una función exponencial, la misma que aparece en el crecimiento de poblaciones o en la complejidad de algoritmos.</p>
+<div class="math">\[V_n = V_0 \, (1 + r)^n\]</div>
+<p>Con aportaciones periódicas iguales \(A\) al final de cada periodo, el valor acumulado es:</p>
+<div class="math">\[V_n = A \, \frac{(1 + r)^n - 1}{r}\]</div>
+<p><strong>Ejemplo.</strong> 10.000 € al 6 % anual se convierten en unos 17.900 € en 10 años y en unos 42.900 € en 25 años. Los últimos 15 años aportan mucho más que los primeros 10: el tiempo es la variable más importante.</p>
+<p><strong>Regla del 72.</strong> Dividiendo 72 entre la rentabilidad anual en % obtienes los años que tarda en duplicarse el capital. Al 6 %, unos 12 años; al 2 %, unos 36.</p>
+<p><strong>Rentabilidad nominal y real.</strong> La nominal es la que ves en el extracto. La real descuenta la inflación: un 6 % nominal con un 2 % de inflación es aproximadamente un 4 % real.</p>
+<p><strong>En el notebook:</strong> la función <code>simular_aportaciones</code> de la Parte A aplica exactamente estas fórmulas, mes a mes.</p>
+<p><strong>Para el aula:</strong> programad la fórmula del valor con aportaciones en una línea de Python y comprobad el resultado contra un bucle que sume mes a mes. ¿Coinciden? ¿Por qué podría haber pequeñas diferencias?</p>
+<h2 id="unidad-2-los-activos-básicos-efectivo-bonos-y-acciones">Unidad 2. Los activos básicos: efectivo, bonos y acciones</h2>
+<p><strong>Idea clave:</strong> a más rentabilidad esperada, más riesgo. No existe la rentabilidad alta sin riesgo; quien la promete está engañando o no la entiende.</p>
+<p><strong>Efectivo y depósitos.</strong> Cuentas remuneradas, depósitos a plazo y fondos monetarios. Casi no oscilan y están protegidos hasta 100.000 € por titular y entidad por el Fondo de Garantía de Depósitos. A largo plazo apenas superan la inflación.</p>
+<p><strong>Renta fija (bonos).</strong> Un bono es un préstamo a un Estado o a una empresa a cambio de un interés. Su precio baja cuando suben los tipos de interés y sube cuando bajan. El riesgo principal es que el emisor no pague (riesgo de crédito) y que suban los tipos (riesgo de tipo de interés).</p>
+<p><strong>Renta variable (acciones).</strong> Una acción es una pequeña parte de la propiedad de una empresa. Ganas por dos vías: los dividendos y la subida del precio si la empresa gana más. Es lo que más rinde a largo plazo y lo que más cae en las crisis.</p>
+<table>
+<thead>
+<tr>
+<th>Activo</th>
+<th>Rentabilidad real a largo plazo (aprox.)</th>
+<th>Volatilidad anual (aprox.)</th>
+<th>Peor caída histórica (aprox.)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Efectivo</td>
+<td>0–1 %</td>
+<td>&lt; 1 %</td>
+<td>La inflación lo erosiona</td>
+</tr>
+<tr>
+<td>Bonos de calidad</td>
+<td>1–3 %</td>
+<td>4–7 %</td>
+<td>−10 a −20 % (2022)</td>
+</tr>
+<tr>
+<td>Acciones globales</td>
+<td>4–7 %</td>
+<td>15–20 %</td>
+<td>−50 % o más (2008)</td>
+</tr>
+</tbody>
+</table>
+<p><em>Cifras orientativas, no datos medidos. El notebook calcula las reales.</em></p>
+<p><strong>En el notebook:</strong> la Parte B.1 compara una cartera 100 % acciones con una mixta de acciones y bonos.</p>
+<p><strong>Para el aula:</strong> ¿por qué tiene sentido económico que las acciones rindan más que los bonos? Pista: piensa en quién cobra primero si la empresa quiebra.</p>
+<h2 id="unidad-3-índices-fondos-de-inversión-fondos-indexados-y-etfs">Unidad 3. Índices, fondos de inversión, fondos indexados y ETFs</h2>
+<p><strong>Idea clave:</strong> en lugar de elegir empresas, puedes comprar «todo el mercado» de una vez y a muy bajo coste.</p>
+<p><strong>Índice bursátil.</strong> Es una lista ponderada de empresas que resume un mercado, como un promedio. Ejemplos: el IBEX 35 (35 grandes empresas españolas), el S&amp;P 500 (500 grandes de EE. UU.) y el MSCI World (unas 1.400 empresas de países desarrollados). Para un informático: un índice es una media ponderada por capitalización que se recalcula cada pocos segundos.</p>
+<p><strong>Fondo de inversión.</strong> Reúne el dinero de muchos partícipes y lo invierte una gestora profesional. Compras participaciones, cuyo precio (valor liquidativo) se calcula una vez al día.</p>
+<p><strong>Gestión activa y pasiva.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Gestión activa</th>
+<th>Gestión pasiva (indexada)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Objetivo</td>
+<td>Batir al índice eligiendo empresas</td>
+<td>Copiar al índice</td>
+</tr>
+<tr>
+<td>Coste anual típico</td>
+<td>1,5–2,5 %</td>
+<td>0,05–0,4 %</td>
+</tr>
+<tr>
+<td>Resultado a 15 años</td>
+<td>La gran mayoría queda por detrás de su índice</td>
+<td>El índice menos su pequeño coste</td>
+</tr>
+</tbody>
+</table>
+<p>Los informes SPIVA de S&amp;P Dow Jones Indices miden cada año este resultado: a 15 años, aproximadamente un 85–90 % de los fondos activos de renta variable rinden menos que su índice de referencia.</p>
+<p><strong>Fondo indexado y ETF.</strong> Los dos copian un índice. El ETF cotiza en bolsa como una acción y se compra a través de un bróker. El fondo indexado se compra a la gestora o a una plataforma. En España la diferencia clave es fiscal: los fondos permiten traspasos sin tributar y los ETFs no (unidad 11).</p>
+<p><strong>En el notebook:</strong> usamos ETFs (SPY, AGG) porque sus precios históricos son gratuitos y largos. Sirven de aproximación a cualquier fondo que siga el mismo índice.</p>
+<p><strong>Para el aula:</strong> si el 90 % de los profesionales no bate al índice, ¿qué nos dice eso sobre un modelo de ML entrenado con los mismos datos públicos?</p>
+<h2 id="unidad-4-los-costes-y-su-efecto-compuesto">Unidad 4. Los costes y su efecto compuesto</h2>
+<p><strong>Idea clave:</strong> la rentabilidad del mercado no la controlas; los costes, sí. Y los costes también se componen, pero en tu contra.</p>
+<p><strong>TER (gastos corrientes).</strong> Es el porcentaje anual que el fondo descuenta de tu dinero por gestionarlo: comisión de gestión, de depósito y otros gastos. No aparece como un cargo en tu cuenta. Se descuenta cada día del valor liquidativo, por eso pasa desapercibido. Se consulta en el documento de datos fundamentales (KID) de cada fondo.</p>
+<p><strong>Por qué importa tanto.</strong> Un 2 % parece poco frente a un 6 % de rentabilidad, pero es un tercio de ella cada año. Compuesto durante décadas, la diferencia se agranda.</p>
+<p><img alt="Evolución de 10.000 € a 25 años con costes del 0,2 % y del 2 %" src="img/coste-ter.png" /></p>
+<p>Con el mismo mercado y el mismo riesgo, el fondo caro deja unos 14.300 € menos a 25 años sobre una inversión de 10.000 €. Con aportaciones mensuales, la proporción perdida es parecida.</p>
+<p><strong>Otros costes que hay que mirar:</strong> comisiones de compra y venta, custodia, cambio de divisa y la diferencia entre el precio de compra y de venta (<em>spread</em>) en los ETFs.</p>
+<p><strong>En el notebook:</strong> la Parte A.1 repite este cálculo con datos históricos reales y aportaciones mensuales. Cambiad <code>TER_CARO</code> y observad el resultado.</p>
+<p><strong>Para el aula:</strong> buscad el KID de dos fondos reales, uno de un banco y otro indexado, y comparad sus gastos corrientes. ¿Qué diferencia en euros supondría a 30 años para 200 € al mes?</p>
+<h2 id="unidad-5-medir-el-riesgo-volatilidad-caídas-y-comportamiento">Unidad 5. Medir el riesgo: volatilidad, caídas y comportamiento</h2>
+<p><strong>Idea clave:</strong> el riesgo no es solo una cifra estadística. Es la probabilidad de que el inversor venda en el peor momento.</p>
+<p><strong>Volatilidad.</strong> Es la desviación típica de las rentabilidades, normalmente anualizada. Con datos diarios se multiplica por la raíz de 252, el número aproximado de sesiones bursátiles al año.</p>
+<div class="math">\[\sigma_{anual} = \sigma_{diaria} \cdot \sqrt{252}\]</div>
+<p>Una volatilidad del 16 % significa que, en un año normal, es habitual moverse un 16 % arriba o abajo respecto a la media. Los años malos van más allá: las rentabilidades de bolsa tienen colas más gruesas que una distribución normal.</p>
+<p><strong>Caída máxima (<em>drawdown</em>).</strong> Mide cuánto está la cartera por debajo de su máximo anterior. Es la cifra que el inversor siente, mucho más que la volatilidad.</p>
+<div class="math">\[DD_t = \frac{P_t}{\max_{s \le t} P_s} - 1\]</div>
+<p><strong>Tiempo de recuperación.</strong> Es lo que tarda en volver al máximo anterior. Ejemplos aproximados del S&amp;P 500:</p>
+<table>
+<thead>
+<tr>
+<th>Crisis</th>
+<th>Caída (aprox.)</th>
+<th>Duración de la caída</th>
+<th>Recuperación del máximo (aprox.)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Covid (2020)</td>
+<td>−34 %</td>
+<td>Algo más de un mes</td>
+<td>Unos 5 meses</td>
+</tr>
+<tr>
+<td>Crisis financiera (2007–2009)</td>
+<td>−55 %</td>
+<td>17 meses</td>
+<td>Unos 4–5 años con dividendos</td>
+</tr>
+<tr>
+<td>Burbuja punto com (2000–2002)</td>
+<td>−49 %</td>
+<td>2 años y medio</td>
+<td>Unos 5–7 años</td>
+</tr>
+</tbody>
+</table>
+<p><em>Cifras redondeadas; el notebook calcula las exactas.</em></p>
+<p><strong>Finanzas conductuales.</strong> Los humanos sentimos una pérdida aproximadamente el doble que una ganancia del mismo tamaño (aversión a la pérdida, Kahneman y Tversky). Por eso muchos inversores venden tras una caída y se pierden la recuperación. Otros sesgos frecuentes son el exceso de confianza, el efecto rebaño y mirar la cartera demasiado a menudo.</p>
+<p><strong>En el notebook:</strong> la Parte A.2 dibuja el <em>drawdown</em>, lista las peores caídas y traduce la peor a euros de la cartera simulada.</p>
+<p><strong>Para el aula:</strong> antes de ejecutar la celda, que cada alumno escriba qué haría si su cartera de 50.000 € bajara a 27.500 €. Después, comparad con lo que habría pasado si hubiera vendido o aguantado.</p>
+<h2 id="unidad-6-aportaciones-periódicas-o-invertir-de-golpe">Unidad 6. Aportaciones periódicas o invertir de golpe</h2>
+<p><strong>Idea clave:</strong> invertir de golpe gana más veces en promedio, pero repartir la entrada en el tiempo reduce el arrepentimiento. Las dos opciones son mejores que no invertir.</p>
+<p><strong>Aportaciones periódicas.</strong> Invertir una cantidad fija cada mes (en inglés <em>dollar-cost averaging</em>) es lo natural para quien ahorra de su sueldo. Cuando el mercado baja, la misma cantidad compra más participaciones. Así el precio medio de compra se suaviza.</p>
+<p><strong>Con un capital ya ahorrado.</strong> Hay dos opciones:</p>
+<ul>
+<li><strong>De golpe:</strong> todo el dinero empieza a trabajar desde el primer día. Como el mercado sube más años de los que baja, suele ganar en torno a dos de cada tres veces.</li>
+<li><strong>En tramos (6–12 meses):</strong> se pierde algo de rentabilidad esperada a cambio de evitar el peor escenario emocional, que es invertirlo todo justo antes de una caída.</li>
+</ul>
+<p>La decisión no es matemática, sino psicológica: la mejor estrategia es la que el inversor es capaz de mantener.</p>
+<p><strong>En el notebook:</strong> la Parte A.3 prueba las dos opciones para cada mes de la historia y cuenta cuántas veces gana cada una a 10 años.</p>
+<p><strong>Para el aula:</strong> este experimento es un ejemplo de <em>backtest</em> con todas las ventanas posibles. ¿Por qué las ventanas solapadas no son observaciones independientes? ¿Cómo afecta eso a la confianza en el resultado?</p>
+<h2 id="unidad-7-diversificación-asignación-de-activos-y-rebalanceo">Unidad 7. Diversificación, asignación de activos y rebalanceo</h2>
+<p><strong>Idea clave:</strong> diversificar reduce el riesgo sin reducir tanto la rentabilidad esperada. Se suele decir que es lo más parecido a una comida gratis que existe en finanzas.</p>
+<p><strong>Diversificación.</strong> Repartir el dinero entre muchos activos que no se mueven igual. Un fondo indexado global ya diversifica entre miles de empresas, sectores y países. El riesgo de una sola empresa desaparece casi por completo; queda el riesgo del mercado en su conjunto.</p>
+<p><strong>Correlación.</strong> Mide si dos activos suben y bajan a la vez. Va de −1 a +1. Combinar activos con correlación baja o negativa, como acciones y bonos de calidad en muchas crisis, suaviza las caídas de la cartera. La varianza de una cartera de dos activos es:</p>
+<div class="math">\[\sigma_p^2 = w_1^2 \sigma_1^2 + w_2^2 \sigma_2^2 + 2 \, w_1 w_2 \, \rho \, \sigma_1 \sigma_2\]</div>
+<p>Cuanto menor es la correlación \(\rho\), menor es la volatilidad de la cartera. La correlación no es fija: en 2022 acciones y bonos cayeron a la vez.</p>
+<p><strong>Asignación de activos.</strong> Es la decisión más importante: qué porcentaje en acciones y qué porcentaje en renta fija. Depende del horizonte temporal, de la necesidad de liquidez y, sobre todo, de la tolerancia a las caídas. Un reparto 70/30 (acciones/bonos) cae menos que uno 100/0, pero también rinde algo menos.</p>
+<p><strong>Rebalanceo.</strong> Con el tiempo, lo que más sube pesa más y la cartera se desvía del reparto elegido. Rebalancear es volver a los pesos objetivo, por ejemplo una vez al año. Obliga a vender caro y comprar barato de forma disciplinada.</p>
+<p><strong>En el notebook:</strong> la Parte B.1 compara 100 % bolsa con una cartera mixta rebalanceada cada año: rentabilidad, volatilidad, peor caída y peor año.</p>
+<p><strong>Para el aula:</strong> calculad la matriz de correlaciones entre SPY y AGG por años con <code>pandas</code>. ¿En qué crisis funcionó la diversificación y en cuáles no?</p>
+<h2 id="unidad-8-incertidumbre-y-simulación-monte-carlo">Unidad 8. Incertidumbre y simulación Monte Carlo</h2>
+<p><strong>Idea clave:</strong> el futuro no es una cifra, es una distribución. Planificar con «el 7 % anual» oculta que el resultado puede ser la mitad o el doble.</p>
+<p><strong>Monte Carlo.</strong> Consiste en generar miles de futuros posibles y estudiar la distribución de los resultados. Responde a preguntas como ¿con qué probabilidad acabaré con menos de lo aportado? o ¿cuál es un resultado malo pero plausible?</p>
+<p><strong>Dos formas de generar futuros:</strong></p>
+<ul>
+<li><strong>Paramétrica:</strong> suponer una distribución (por ejemplo normal, con media y volatilidad dadas) y muestrear de ella. Es sencilla, pero subestima las crisis porque la bolsa tiene colas gruesas.</li>
+<li><strong>Bootstrap por bloques:</strong> remuestrear trozos reales de la historia, por ejemplo bloques de 12 meses. Conserva las rachas, las colas gruesas y la correlación entre acciones y bonos. Es la que usa el notebook.</li>
+</ul>
+<p><strong>Cómo leer el resultado.</strong> Se miran percentiles, no la media. El percentil 50 es el escenario mediano. El percentil 5 es un escenario malo que ocurre 1 de cada 20 veces. La distancia entre ambos crece con el horizonte en euros, aunque la probabilidad de perder dinero baja.</p>
+<p><strong>Limitaciones.</strong> El bootstrap supone que el futuro se parecerá al pasado observado. No puede generar una crisis peor que la peor de la muestra. Con pocos años de historia, los resultados dependen mucho del periodo elegido.</p>
+<p><strong>En el notebook:</strong> la Parte B.2 genera 3.000 caminos a 25 años, dibuja el abanico de percentiles y calcula la probabilidad de acabar por debajo de lo aportado.</p>
+<p><strong>Para el aula:</strong> comparad el bootstrap por bloques con un Monte Carlo normal de la misma media y volatilidad. ¿Cuál da un percentil 5 más pesimista? ¿Por qué? Es un buen ejemplo de cómo una hipótesis de modelado cambia una decisión real.</p>
+<h2 id="unidad-9-se-puede-predecir-el-mercado-las-trampas-del-ml-en-finanzas">Unidad 9. ¿Se puede predecir el mercado? Las trampas del ML en finanzas</h2>
+<p><strong>Idea clave:</strong> los precios ya incorporan casi toda la información pública. Lo que queda por predecir es muy poco, y es facilísimo engañarse con un modelo que parece funcionar.</p>
+<p><strong>Hipótesis de los mercados eficientes.</strong> Eugene Fama (Nobel de Economía en 2013) propuso que los precios reflejan la información disponible. Si una señal predijera las subidas, millones de inversores la explotarían hasta hacerla desaparecer. No es una verdad absoluta, pero explica por qué las anomalías son pequeñas y se esfuman al publicarse.</p>
+<p><strong>Relación señal/ruido.</strong> En imagen o lenguaje, la señal es fuerte y estable. En bolsa, las rentabilidades diarias son casi ruido puro. Un modelo con mucha capacidad aprenderá ese ruido con facilidad.</p>
+<p><strong>Las cinco trampas que enseña el notebook:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Trampa</th>
+<th>Qué es</th>
+<th>Cómo evitarla</th>
+<th>Notebook</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fuga de información (<em>data leakage</em>)</td>
+<td>El modelo ve, directa o indirectamente, datos del futuro. Con targets solapados y <code>KFold(shuffle=True)</code>, los días de test tienen casi gemelos en entrenamiento.</td>
+<td>Validación temporal con hueco (<em>embargo</em>): <code>TimeSeriesSplit(gap=H)</code></td>
+<td>C.2, C.3</td>
+</tr>
+<tr>
+<td>Ignorar el baseline</td>
+<td>Un 55 % de acierto parece bueno, pero la bolsa sube en más del 55 % de los meses.</td>
+<td>Comparar siempre con «siempre sube» y con comprar y mantener</td>
+<td>C.3</td>
+</tr>
+<tr>
+<td>Confundir acierto con beneficio</td>
+<td>Acertar muchos días tranquilos y fallar el día del desplome hace perder dinero. Los costes de operar restan.</td>
+<td>Evaluar en euros con costes (<em>backtest</em> fuera de muestra)</td>
+<td>C.4</td>
+</tr>
+<tr>
+<td>Búsquedas múltiples</td>
+<td>Probando cientos de estrategias, alguna parece brillante por azar. Es el <em>p-hacking</em> de las finanzas.</td>
+<td>Separar un periodo de test intacto y contar cuántas pruebas se hicieron</td>
+<td>C.5</td>
+</tr>
+<tr>
+<td>Sesgo de supervivencia</td>
+<td>Hacer un <em>backtest</em> con las empresas que existen hoy ignora las que quebraron por el camino.</td>
+<td>Usar datos que incluyan las empresas desaparecidas, o índices completos</td>
+<td>Ejercicio E.6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>No estacionariedad.</strong> Las reglas del mercado cambian: tipos de interés, regulación, tecnología, participantes. Un patrón de 1995 puede no existir en 2027. En ML esto se llama <em>concept drift</em>, y hace que la validación aleatoria sobrestime el rendimiento.</p>
+<p><strong>Lección para el inversor particular:</strong> si un modelo bien validado no bate a comprar y mantener, la estrategia razonable es la aburrida: indexarse, pagar poco y no tocar.</p>
+<p><strong>Para el aula:</strong> antes de ejecutar C.2, que el alumnado apueste qué accuracy saldrá. Después, que expliquen con sus palabras por qué la accuracy con barajado es falsa y la de la validación temporal es la real.</p>
+<h2 id="unidad-10-volatilidad-agrupada-y-gestión-del-riesgo">Unidad 10. Volatilidad agrupada y gestión del riesgo</h2>
+<p><strong>Idea clave:</strong> no se puede saber si la bolsa subirá el mes que viene, pero sí, en parte, cuánto se va a mover. El riesgo es más predecible que la rentabilidad.</p>
+<p><strong>Volatilidad agrupada (<em>volatility clustering</em>).</strong> Los días agitados vienen en rachas: tras un día de grandes movimientos suelen llegar más, y los periodos tranquilos también duran. Se observa en todos los mercados y fue la base del modelo ARCH de Robert Engle, Nobel de Economía en 2003. Su versión generalizada, GARCH(1,1), modela la varianza de mañana como mezcla de una constante, el último shock y la varianza de hoy:</p>
+<div class="math">\[\sigma_{t+1}^2 = \omega + \alpha \, \varepsilon_t^2 + \beta \, \sigma_t^2\]</div>
+<p><strong>Para qué sirve predecirla.</strong> Los profesionales la usan para dimensionar posiciones, fijar límites de pérdida y valorar opciones. Una medida típica es el <em>Value at Risk</em> (VaR): la pérdida que no se supera con un 95 % o 99 % de probabilidad en un periodo dado.</p>
+<p><strong>Para el inversor particular.</strong> No hace falta predecir nada. Basta con elegir de antemano una asignación cuyas caídas pueda soportar (unidad 7). La volatilidad alta de una crisis no es una señal para vender, sino el precio de la rentabilidad a largo plazo.</p>
+<p><strong>En el notebook:</strong> la Parte D predice la volatilidad de los 20 días siguientes con un modelo lineal y Gradient Boosting, y compara su R² fuera de muestra con un modelo ingenuo. A diferencia de la Parte C, aquí el R² sí sale claramente positivo.</p>
+<p><strong>Para el aula:</strong> pregunta clave de cualquier proyecto de ML: ¿tiene señal este problema? Comparad el R² de la Parte D con la accuracy frente al baseline de la Parte C y discutid qué diferencia a un problema predecible de uno que no lo es.</p>
+<h2 id="unidad-11-fiscalidad-básica-para-un-residente-en-gipuzkoa">Unidad 11. Fiscalidad básica para un residente en Gipuzkoa</h2>
+<p><strong>Idea clave:</strong> en Gipuzkoa el IRPF es foral, con normas propias distintas de las del resto de España. Para un inversor a largo plazo, lo importante es cuándo se paga y cómo aplazarlo legalmente.</p>
+<p><strong>Base del ahorro.</strong> Las ganancias por vender fondos o acciones, los dividendos y los intereses tributan en la base del ahorro, separada de la del sueldo. Desde 2026, la escala foral del ahorro en Gipuzkoa va del 19 % al 28 %, según el importe (<a href="https://www.cuatrecasas.com/resources/pais-vasco-personas-fisicas-text-682f4962b2782669451928.pdf">Cuatrecasas</a>, <a href="https://taxdown.es/gipuzkoa-declaracion-renta/tramos-irpf-gipuzkoa-2026">TaxDown</a>). La escala exacta por tramos debe consultarse en la Hacienda Foral de Gipuzkoa.</p>
+<p><strong>Cuándo se paga.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>¿Se tributa?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>El fondo sube pero no vendes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Vendes con ganancia</td>
+<td>Sí, por la ganancia, en la base del ahorro</td>
+</tr>
+<tr>
+<td>Vendes con pérdida</td>
+<td>Se puede compensar con otras ganancias, con límites</td>
+</tr>
+<tr>
+<td>Cobras un dividendo</td>
+<td>Sí, ese año, con retención a cuenta</td>
+</tr>
+<tr>
+<td>Traspasas de un fondo a otro</td>
+<td>No: la ganancia se aplaza hasta el reembolso final</td>
+</tr>
+<tr>
+<td>Vendes un ETF para comprar otro</td>
+<td>Sí: un ETF no admite traspaso</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fondos de acumulación y de distribución.</strong> Los de acumulación reinvierten los dividendos dentro del fondo y no generan tributación anual. Los de distribución los reparten y tributan cada año. Para el largo plazo, la acumulación aplaza impuestos y deja trabajar el interés compuesto.</p>
+<p><strong>EPSV.</strong> Las Entidades de Previsión Social Voluntaria son el equivalente vasco de los planes de pensiones. Lo aportado reduce la base general del IRPF, con límites anuales, y se ahorra al tipo marginal del sueldo. A cambio, el dinero queda inmovilizado hasta la jubilación o los supuestos de rescate, y tributa al cobrarlo.</p>
+<p><em>Resumen orientativo, no asesoramiento fiscal. Límites y tipos cambian cada año: consultad siempre <a href="https://www.gipuzkoa.eus/es/web/ogasuna">Gipuzkoako Ogasuna / Hacienda Foral de Gipuzkoa</a>.</em></p>
+<p><strong>Para el aula:</strong> calculad cuánto impuesto se paga al vender un fondo comprado por 10.000 € que vale 25.000 €, usando el tramo mínimo del 19 %. Después, discutid por qué aplazar ese pago 20 años mediante traspasos tiene un valor económico.</p>
+<h2 id="glosario-trilingüe">Glosario trilingüe</h2>
+<p>Los términos en euskera son una propuesta y conviene revisarlos con <a href="https://www.euskadi.eus/euskalterm">Euskalterm</a>, sobre todo los marcados con *.</p>
+<table>
+<thead>
+<tr>
+<th>Castellano</th>
+<th>Euskera</th>
+<th>English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ahorro</td>
+<td>Aurrezkia</td>
+<td>Savings</td>
+</tr>
+<tr>
+<td>Inflación</td>
+<td>Inflazioa</td>
+<td>Inflation</td>
+</tr>
+<tr>
+<td>Interés compuesto</td>
+<td>Interes konposatua</td>
+<td>Compound interest</td>
+</tr>
+<tr>
+<td>Rentabilidad</td>
+<td>Errentagarritasuna</td>
+<td>Return</td>
+</tr>
+<tr>
+<td>Riesgo</td>
+<td>Arriskua</td>
+<td>Risk</td>
+</tr>
+<tr>
+<td>Bolsa</td>
+<td>Burtsa</td>
+<td>Stock market</td>
+</tr>
+<tr>
+<td>Acción</td>
+<td>Akzioa</td>
+<td>Share, stock</td>
+</tr>
+<tr>
+<td>Bono</td>
+<td>Bonua, obligazioa</td>
+<td>Bond</td>
+</tr>
+<tr>
+<td>Renta fija</td>
+<td>Errenta finkoa</td>
+<td>Fixed income</td>
+</tr>
+<tr>
+<td>Renta variable</td>
+<td>Errenta aldakorra</td>
+<td>Equities</td>
+</tr>
+<tr>
+<td>Dividendo</td>
+<td>Dibidendua</td>
+<td>Dividend</td>
+</tr>
+<tr>
+<td>Índice bursátil</td>
+<td>Burtsa-indizea</td>
+<td>Stock index</td>
+</tr>
+<tr>
+<td>Fondo de inversión</td>
+<td>Inbertsio-funtsa</td>
+<td>Investment fund, mutual fund</td>
+</tr>
+<tr>
+<td>Fondo indexado</td>
+<td>Funts indexatua</td>
+<td>Index fund</td>
+</tr>
+<tr>
+<td>Cartera</td>
+<td>Inbertsio-zorroa</td>
+<td>Portfolio</td>
+</tr>
+<tr>
+<td>Comisión, gastos corrientes</td>
+<td>Komisioa, gastu arruntak*</td>
+<td>Fee, ongoing charges (TER)</td>
+</tr>
+<tr>
+<td>Diversificación</td>
+<td>Dibertsifikazioa</td>
+<td>Diversification</td>
+</tr>
+<tr>
+<td>Asignación de activos</td>
+<td>Aktiboen esleipena*</td>
+<td>Asset allocation</td>
+</tr>
+<tr>
+<td>Rebalanceo</td>
+<td>Birorekatzea*</td>
+<td>Rebalancing</td>
+</tr>
+<tr>
+<td>Volatilidad</td>
+<td>Hegazkortasuna</td>
+<td>Volatility</td>
+</tr>
+<tr>
+<td>Caída máxima</td>
+<td>Beherakada maximoa*</td>
+<td>Maximum drawdown</td>
+</tr>
+<tr>
+<td>Ganancia patrimonial</td>
+<td>Ondare-irabazia</td>
+<td>Capital gain</td>
+</tr>
+<tr>
+<td>Impuesto</td>
+<td>Zerga</td>
+<td>Tax</td>
+</tr>
+<tr>
+<td>Fuga de información</td>
+<td>Informazio-ihesa*</td>
+<td>Data leakage</td>
+</tr>
+<tr>
+<td>Sobreajuste</td>
+<td>Gainegokitzea*</td>
+<td>Overfitting</td>
+</tr>
+</tbody>
+</table>
+<h2 id="propuesta-de-sesiones-y-fuentes">Propuesta de sesiones y fuentes</h2>
+<p>Seis sesiones de unas dos horas cubren el material. Cada una combina 30–40 minutos de teoría con trabajo en el notebook. Como el profesor también está aprendiendo, funciona bien un formato de investigación compartida: el alumnado formula hipótesis antes de ejecutar cada celda y el grupo las contrasta con los datos.</p>
+<table>
+<thead>
+<tr>
+<th>Sesión</th>
+<th>Unidades</th>
+<th>Notebook</th>
+<th>Actividad principal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1, 2, 3</td>
+<td>Parte 0</td>
+<td>Descargar datos, explorar precios ajustados y calcular rentabilidades</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4, 5</td>
+<td>A.1, A.2</td>
+<td>Comparar KIDs reales y vivir una caída: ¿qué harías?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6, 7</td>
+<td>A.3, B.1</td>
+<td>Golpe frente a tramos; correlaciones por años</td>
+</tr>
+<tr>
+<td>4</td>
+<td>8</td>
+<td>B.2</td>
+<td>Bootstrap por bloques frente a Monte Carlo normal</td>
+</tr>
+<tr>
+<td>5</td>
+<td>9</td>
+<td>C.1–C.5</td>
+<td>Apuesta de accuracy, fuga de información y validación temporal</td>
+</tr>
+<tr>
+<td>6</td>
+<td>10, 11</td>
+<td>D, E</td>
+<td>Predecir volatilidad y elegir un proyecto del nivel 3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fuentes para profesor y alumnado</strong></p>
+<ul>
+<li><a href="https://www.finanzasparatodos.es">Finanzas para Todos</a>, del Banco de España y la CNMV: conceptos básicos sin intereses comerciales.</li>
+<li><a href="https://www.cnmv.es">CNMV</a>: guías del inversor, buscador de fondos y sus KID, y alertas sobre entidades no autorizadas.</li>
+<li><a href="https://www.spglobal.com/spdji/en/research-insights/spiva/">Informes SPIVA</a> de S&amp;P Dow Jones Indices: gestión activa frente a índices.</li>
+<li><a href="https://www.gipuzkoa.eus/es/web/ogasuna">Hacienda Foral de Gipuzkoa</a>: normativa del IRPF y de las EPSV.</li>
+<li>John Bogle, <em>El pequeño libro para invertir con sentido común</em>: costes e indexación.</li>
+<li>Morgan Housel, <em>La psicología del dinero</em>: comportamiento del inversor.</li>
+<li>Burton Malkiel, <em>Un paseo aleatorio por Wall Street</em>: mercados eficientes e historia de las burbujas.</li>
+<li>Marcos López de Prado, <em>Advances in Financial Machine Learning</em>: validación purgada, embargo y sobreajuste en <em>backtests</em>, para el nivel avanzado.</li>
+</ul>
+</main>
+<footer>Material educativo, no asesoramiento financiero. Contenido bajo licencia CC BY 4.0 · <a href="https://github.com/rbarrenago/finanzas-ml">https://github.com/rbarrenago/finanzas-ml</a></footer>
+</body>
+</html>
