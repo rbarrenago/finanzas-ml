@@ -1,16 +1,19 @@
-# Finanzas y Machine Learning: lo que funciona y lo que no
+# Finanzas & Machine Learning Lab
 
 [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/rbarrenago/finanzas-ml/blob/main/notebooks/inversion_y_machine_learning.ipynb)
 [![Teoría en la web](https://img.shields.io/badge/teor%C3%ADa-GitHub%20Pages-2a6fdb)](https://rbarrenago.github.io/finanzas-ml/)
 
-Material didáctico para aprender a la vez **educación financiera** y **Machine Learning aplicado**, pensado para Formación Profesional (FP).
+Laboratorio de educación financiera, investigación aplicada y Machine Learning orientado a explorar la convergencia entre las finanzas, la inversión y la inteligencia artificial.
 
-Las finanzas son un laboratorio ideal para enseñar las trampas del ML: hay muchos datos gratuitos, mucho ruido y muy poca señal. Con datos reales de mercado, el alumnado comprueba por qué un modelo que parece acertar un 80 % puede no valer nada. Y aprende de paso conceptos que le servirán toda la vida: interés compuesto, costes, riesgo y diversificación.
+El proyecto conecta tres ámbitos: formación del alumnado de FP, experimentación cuantitativa para profesionales financieros y adquisición de conocimiento interdisciplinar.
 
-## Dos itinerarios · Finanzas & ML Lab
+## Los tres pilares de Finanzas & ML Lab
 
-- **Education Lab:** formación financiera y ML para alumnado de FP. Conserva las once unidades y el notebook original revisado.
-- **[Quantitative Finance Lab](profesional/README.md):** para analistas, gestores e inversores. Tres laboratorios reproducibles de carteras, volatilidad y factores. [Web profesional](https://rbarrenago.github.io/finanzas-ml/profesional.html) (disponible al publicar esta versión).
+| Pilar | Objetivo | Acceso |
+| --- | --- | --- |
+| Education Lab | Educación financiera y ML para alumnado de FP | [Web educativa](https://rbarrenago.github.io/finanzas-ml/) |
+| Quantitative Finance Lab | Investigación aplicada y herramientas cuantitativas para profesionales | [Web profesional](https://rbarrenago.github.io/finanzas-ml/profesional.html) |
+| Financial Literacy Library | Biblioteca viva de conocimiento financiero, matemático y computacional | [Biblioteca](bibliografia/README.md) |
 
 | Laboratorio profesional | Notebook | Colab |
 | --- | --- | --- |
@@ -56,11 +59,16 @@ Si no hay conexión a Yahoo Finance, el notebook genera datos sintéticos para q
 ## Estructura del repositorio
 
 ```
-├── notebooks/   notebook del aula y tres laboratorios profesionales
-├── profesional/ guía profesional y ficha de investigación
-├── teoria/      teoría en Markdown e imágenes
-├── docs/        web de GitHub Pages (generada)
-└── scripts/     build_site.py: regenera docs/ a partir de teoria/
+finanzas-ml/
+├── bibliografia/  Biblioteca viva de conocimiento
+│   ├── conceptos/ Fundamentos financieros y matemáticos
+│   └── lecturas/  Fichas y apuntes bibliográficos
+├── notebooks/     Laboratorios de Machine Learning
+│   └── profesional/
+├── profesional/   Guía profesional e investigación
+├── teoria/        Fundamentos para el aula
+├── docs/          GitHub Pages
+└── scripts/       Generación web y validación
 ```
 
 Para actualizar la web después de editar la teoría:
