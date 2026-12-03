@@ -70,6 +70,13 @@ pip install markdown
 python scripts/build_site.py
 ```
 
+## Financial Literacy Library
+
+Biblioteca viva de formación financiera, fundamentos
+matemáticos y aplicaciones de Machine Learning.
+
+[Biblioteca financiera](bibliografia/README.md)
+
 ## Aviso
 
 Material educativo. **No es asesoramiento financiero** ni una recomendación de compra de ningún producto. Las cifras históricas de la teoría son aproximadas y las rentabilidades pasadas no garantizan las futuras. La fiscalidad descrita es un resumen orientativo para Gipuzkoa; consulta siempre la normativa vigente.
