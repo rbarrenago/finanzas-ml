@@ -43,19 +43,27 @@ Este documento da la teoría financiera mínima para que el alumnado entienda el
 
 > Material educativo. No es asesoramiento financiero ni una recomendación de compra de ningún producto. Las cifras históricas son aproximadas y las rentabilidades pasadas no garantizan las futuras.
 
+### Antes de empezar: protocolo de investigación
+
+- Anota el objetivo y el benchmark antes de ver los resultados. Distingue hipótesis de resultados.
+- Distingue retorno nominal/real y divisa base. En el notebook la base predeterminada es USD y los importes son unidades monetarias; no representan una inversión en EUR. Los datos sintéticos no son cotizaciones.
+- Separa entrenamiento, validación cronológica y test final. Un test consultado para cambiar decisiones deja de ser independiente.
+- El precio ajustado del ETF ya incorpora sus gastos de gestión: los costes simulados son adicionales. Se distingue la caída de un índice sin aportaciones de la evolución de un saldo con flujos.
+- En el backtest la señal se calcula al cierre y se supone ejecución al cierre siguiente. Faltan impuestos, slippage y capacidad; los resultados son experimentales.
+
 ## Unidad 1. Ahorro, inflación e interés compuesto
 
-**Idea clave:** el dinero quieto pierde valor por la inflación, y el dinero invertido crece de forma exponencial gracias al interés compuesto.
+**Idea clave:** si hay inflación positiva, el efectivo no remunerado pierde poder adquisitivo; una inversión con rentabilidad positiva constante crece de forma compuesta. Las inversiones también pueden perder valor.
 
 **Inflación.** Es la subida general de precios. El Banco Central Europeo intenta mantenerla cerca del 2 % anual. Con un 2 % de inflación, 10.000 € guardados en un cajón compran dentro de 20 años lo que hoy compran unos 6.700 €.
 
-**Interés compuesto.** Cada año ganas rentabilidad sobre el capital y también sobre lo ganado los años anteriores. Es una función exponencial, la misma que aparece en el crecimiento de poblaciones o en la complejidad de algoritmos.
+**Interés compuesto.** Las ganancias o pérdidas se aplican sobre el capital acumulado. Con una tasa constante, la evolución es exponencial.
 
 $$
 V_n = V_0 \, (1 + r)^n
 $$
 
-Con aportaciones periódicas iguales $A$ al final de cada periodo, el valor acumulado es:
+Con aportaciones periódicas iguales $A$ al final de cada periodo, sin capital inicial, el valor acumulado es (para r=0, V=A·n). Si hay capital inicial, se suma su valor compuesto:
 
 $$
 V_n = A \, \frac{(1 + r)^n - 1}{r}
@@ -75,11 +83,11 @@ $$
 
 **Idea clave:** a más rentabilidad esperada, más riesgo. No existe la rentabilidad alta sin riesgo; quien la promete está engañando o no la entiende.
 
-**Efectivo y depósitos.** Cuentas remuneradas, depósitos a plazo y fondos monetarios. Casi no oscilan y están protegidos hasta 100.000 € por titular y entidad por el Fondo de Garantía de Depósitos. A largo plazo apenas superan la inflación.
+**Efectivo, depósitos y monetarios.** Los depósitos dinerarios elegibles de entidades adheridas están cubiertos generalmente hasta 100.000 € por depositante y entidad. Los fondos monetarios son fondos de inversión: pueden perder valor y el FGD no cubre pérdidas de mercado. La cobertura de custodia por no restitución es distinta. Véase [Banco de España](https://clientebancario.bde.es/pcb/es/blog/que-tipos-de-productos-estan-garantizados-por-el-fgd-.html).
 
 **Renta fija (bonos).** Un bono es un préstamo a un Estado o a una empresa a cambio de un interés. Su precio baja cuando suben los tipos de interés y sube cuando bajan. El riesgo principal es que el emisor no pague (riesgo de crédito) y que suban los tipos (riesgo de tipo de interés).
 
-**Renta variable (acciones).** Una acción es una pequeña parte de la propiedad de una empresa. Ganas por dos vías: los dividendos y la subida del precio si la empresa gana más. Es lo que más rinde a largo plazo y lo que más cae en las crisis.
+**Renta variable (acciones).** Una acción representa una parte del capital de una empresa. El retorno combina dividendos y variación del precio, que depende también de las expectativas y valoración. Puede sufrir pérdidas severas y no garantiza superar a otros activos.
 
 | Activo | Rentabilidad real a largo plazo (aprox.) | Volatilidad anual (aprox.) | Peor caída histórica (aprox.) |
 | --- | --- | --- | --- |
@@ -109,13 +117,13 @@ $$
 | Coste anual típico | 1,5–2,5 % | 0,05–0,4 % |
 | Resultado a 15 años | La gran mayoría queda por detrás de su índice | El índice menos su pequeño coste |
 
-Los informes SPIVA de S&P Dow Jones Indices miden cada año este resultado: a 15 años, aproximadamente un 85–90 % de los fondos activos de renta variable rinden menos que su índice de referencia.
+Los informes SPIVA comparan fondos activos con benchmarks; la tasa de infrarendimiento depende de región, categoría, moneda, periodo y metodología. Consultad una edición fechada y su universo antes de citar un porcentaje.
 
-**Fondo indexado y ETF.** Los dos copian un índice. El ETF cotiza en bolsa como una acción y se compra a través de un bróker. El fondo indexado se compra a la gestora o a una plataforma. En España la diferencia clave es fiscal: los fondos permiten traspasos sin tributar y los ETFs no (unidad 11).
+**Fondo indexado y ETF.** Un fondo indexado busca replicar un índice. Un ETF cotiza en bolsa y puede ser indexado o activo. En España, el diferimiento por traspaso entre fondos exige cumplir requisitos legales; en general no se aplica a ETF (unidad 11).
 
 **En el notebook:** usamos ETFs (SPY, AGG) porque sus precios históricos son gratuitos y largos. Sirven de aproximación a cualquier fondo que siga el mismo índice.
 
-**Para el aula:** si el 90 % de los profesionales no bate al índice, ¿qué nos dice eso sobre un modelo de ML entrenado con los mismos datos públicos?
+**Para el aula:** si una proporción elevada de fondos no bate a su índice, ¿qué nos dice eso sobre un modelo de ML entrenado con los mismos datos públicos?
 
 ## Unidad 4. Los costes y su efecto compuesto
 
@@ -137,7 +145,7 @@ Con el mismo mercado y el mismo riesgo, el fondo caro deja unos 14.300 € menos
 
 ## Unidad 5. Medir el riesgo: volatilidad, caídas y comportamiento
 
-**Idea clave:** el riesgo no es solo una cifra estadística. Es la probabilidad de que el inversor venda en el peor momento.
+**Idea clave:** el riesgo abarca pérdidas de capital, liquidez, inflación, crédito, divisa y la capacidad del inversor para soportarlos. La volatilidad y el drawdown son medidas parciales.
 
 **Volatilidad.** Es la desviación típica de las rentabilidades, normalmente anualizada. Con datos diarios se multiplica por la raíz de 252, el número aproximado de sesiones bursátiles al año.
 
@@ -145,7 +153,7 @@ $$
 \sigma_{anual} = \sigma_{diaria} \cdot \sqrt{252}
 $$
 
-Una volatilidad del 16 % significa que, en un año normal, es habitual moverse un 16 % arriba o abajo respecto a la media. Los años malos van más allá: las rentabilidades de bolsa tienen colas más gruesas que una distribución normal.
+Una volatilidad anualizada del 16 % mide dispersión histórica o estimada, no un rango garantizado de retornos. La regla de aproximadamente dos tercios dentro de una desviación típica requiere normalidad y supuestos que suelen fallar en mercados financieros.
 
 **Caída máxima (*drawdown*).** Mide cuánto está la cartera por debajo de su máximo anterior. Es la cifra que el inversor siente, mucho más que la volatilidad.
 
@@ -165,13 +173,13 @@ $$
 
 **Finanzas conductuales.** Los humanos sentimos una pérdida aproximadamente el doble que una ganancia del mismo tamaño (aversión a la pérdida, Kahneman y Tversky). Por eso muchos inversores venden tras una caída y se pierden la recuperación. Otros sesgos frecuentes son el exceso de confianza, el efecto rebaño y mirar la cartera demasiado a menudo.
 
-**En el notebook:** la Parte A.2 dibuja el *drawdown*, lista las peores caídas y traduce la peor a euros de la cartera simulada.
+**En el notebook:** la Parte A.2 dibuja el *drawdown*, lista las peores caídas y traduce la peor pérdida en unidades monetarias de una cartera sin aportaciones.
 
-**Para el aula:** antes de ejecutar la celda, que cada alumno escriba qué haría si su cartera de 50.000 € bajara a 27.500 €. Después, comparad con lo que habría pasado si hubiera vendido o aguantado.
+**Para el aula:** discutid una cartera ficticia de 50.000 € que cae a 27.500 €. No es necesario compartir datos personales; comparad escenarios de liquidez, horizonte y recuperación.
 
 ## Unidad 6. Aportaciones periódicas o invertir de golpe
 
-**Idea clave:** invertir de golpe gana más veces en promedio, pero repartir la entrada en el tiempo reduce el arrepentimiento. Las dos opciones son mejores que no invertir.
+**Idea clave:** invertir de golpe suele superar a repartir una entrada cuando existe prima de riesgo positiva, pero el resultado depende del periodo y de los costes de oportunidad. Mantener liquidez también puede ser adecuado para ciertas necesidades.
 
 **Aportaciones periódicas.** Invertir una cantidad fija cada mes (en inglés *dollar-cost averaging*) es lo natural para quien ahorra de su sueldo. Cuando el mercado baja, la misma cantidad compra más participaciones. Así el precio medio de compra se suaviza.
 
@@ -180,7 +188,7 @@ $$
 - **De golpe:** todo el dinero empieza a trabajar desde el primer día. Como el mercado sube más años de los que baja, suele ganar en torno a dos de cada tres veces.
 - **En tramos (6–12 meses):** se pierde algo de rentabilidad esperada a cambio de evitar el peor escenario emocional, que es invertirlo todo justo antes de una caída.
 
-La decisión no es matemática, sino psicológica: la mejor estrategia es la que el inversor es capaz de mantener.
+La decisión combina horizonte, necesidades de liquidez, capacidad de asumir pérdidas, riesgo y preferencias; no es solo psicológica.
 
 **En el notebook:** la Parte A.3 prueba las dos opciones para cada mes de la historia y cuenta cuántas veces gana cada una a 10 años.
 
@@ -200,9 +208,9 @@ $$
 
 Cuanto menor es la correlación $\rho$, menor es la volatilidad de la cartera. La correlación no es fija: en 2022 acciones y bonos cayeron a la vez.
 
-**Asignación de activos.** Es la decisión más importante: qué porcentaje en acciones y qué porcentaje en renta fija. Depende del horizonte temporal, de la necesidad de liquidez y, sobre todo, de la tolerancia a las caídas. Un reparto 70/30 (acciones/bonos) cae menos que uno 100/0, pero también rinde algo menos.
+**Asignación de activos.** El reparto entre activos debe analizarse según horizonte, liquidez y capacidad de pérdida. Una cartera mixta puede reducir el riesgo, pero no necesariamente en todos los periodos: depende de volatilidades y correlaciones.
 
-**Rebalanceo.** Con el tiempo, lo que más sube pesa más y la cartera se desvía del reparto elegido. Rebalancear es volver a los pesos objetivo, por ejemplo una vez al año. Obliga a vender caro y comprar barato de forma disciplinada.
+**Rebalanceo.** Restablecer los pesos objetivo ayuda a controlar la exposición. Puede requerir comprar o vender y genera costes o efectos fiscales; no garantiza una rentabilidad superior.
 
 **En el notebook:** la Parte B.1 compara 100 % bolsa con una cartera mixta rebalanceada cada año: rentabilidad, volatilidad, peor caída y peor año.
 
@@ -219,9 +227,9 @@ Cuanto menor es la correlación $\rho$, menor es la volatilidad de la cartera. L
 - **Paramétrica:** suponer una distribución (por ejemplo normal, con media y volatilidad dadas) y muestrear de ella. Es sencilla, pero subestima las crisis porque la bolsa tiene colas gruesas.
 - **Bootstrap por bloques:** remuestrear trozos reales de la historia, por ejemplo bloques de 12 meses. Conserva las rachas, las colas gruesas y la correlación entre acciones y bonos. Es la que usa el notebook.
 
-**Cómo leer el resultado.** Se miran percentiles, no la media. El percentil 50 es el escenario mediano. El percentil 5 es un escenario malo que ocurre 1 de cada 20 veces. La distancia entre ambos crece con el horizonte en euros, aunque la probabilidad de perder dinero baja.
+**Cómo leer el resultado.** P50 es la mediana y P5 deja aproximadamente un 5 % de los caminos simulados por debajo. Son percentiles condicionales al modelo, no probabilidades garantizadas del futuro. Comparar también en poder adquisitivo real.
 
-**Limitaciones.** El bootstrap supone que el futuro se parecerá al pasado observado. No puede generar una crisis peor que la peor de la muestra. Con pocos años de historia, los resultados dependen mucho del periodo elegido.
+**Limitaciones.** El bootstrap depende de la muestra observada. Puede concatenar bloques adversos y producir caídas acumuladas inéditas, pero no introduce shocks individuales ausentes de los datos. Comparar con escenarios de estrés y otras longitudes de bloque.
 
 **En el notebook:** la Parte B.2 genera 3.000 caminos a 25 años, dibuja el abanico de percentiles y calcula la probabilidad de acabar por debajo de lo aportado.
 
@@ -239,21 +247,21 @@ Cuanto menor es la correlación $\rho$, menor es la volatilidad de la cartera. L
 
 | Trampa | Qué es | Cómo evitarla | Notebook |
 | --- | --- | --- | --- |
-| Fuga de información (*data leakage*) | El modelo ve, directa o indirectamente, datos del futuro. Con targets solapados y `KFold(shuffle=True)`, los días de test tienen casi gemelos en entrenamiento. | Validación temporal con hueco (*embargo*): `TimeSeriesSplit(gap=H)` | C.2, C.3 |
+| Fuga de información (*data leakage*) | El modelo ve, directa o indirectamente, datos del futuro. Con targets solapados y `KFold(shuffle=True)`, los días de test tienen casi gemelos en entrenamiento. | Validación temporal con hueco (*gap* o purga de etiquetas): `TimeSeriesSplit(gap=H)` | C.2, C.3 |
 | Ignorar el baseline | Un 55 % de acierto parece bueno, pero la bolsa sube en más del 55 % de los meses. | Comparar siempre con «siempre sube» y con comprar y mantener | C.3 |
-| Confundir acierto con beneficio | Acertar muchos días tranquilos y fallar el día del desplome hace perder dinero. Los costes de operar restan. | Evaluar en euros con costes (*backtest* fuera de muestra) | C.4 |
+| Confundir acierto con beneficio | Acertar muchos días tranquilos y fallar el día del desplome hace perder dinero. Los costes de operar restan. | Evaluar rentabilidad neta en la divisa del análisis con costes (*backtest* fuera de muestra) | C.4 |
 | Búsquedas múltiples | Probando cientos de estrategias, alguna parece brillante por azar. Es el *p-hacking* de las finanzas. | Separar un periodo de test intacto y contar cuántas pruebas se hicieron | C.5 |
 | Sesgo de supervivencia | Hacer un *backtest* con las empresas que existen hoy ignora las que quebraron por el camino. | Usar datos que incluyan las empresas desaparecidas, o índices completos | Ejercicio E.6 |
 
 **No estacionariedad.** Las reglas del mercado cambian: tipos de interés, regulación, tecnología, participantes. Un patrón de 1995 puede no existir en 2027. En ML esto se llama *concept drift*, y hace que la validación aleatoria sobrestime el rendimiento.
 
-**Lección para el inversor particular:** si un modelo bien validado no bate a comprar y mantener, la estrategia razonable es la aburrida: indexarse, pagar poco y no tocar.
+**Lección metodológica:** no batir al benchmark fuera de muestra es evidencia contra el modelo probado, no contra todo el ML ni una recomendación universal. También importan riesgo, costes, mandato y estabilidad.
 
 **Para el aula:** antes de ejecutar C.2, que el alumnado apueste qué accuracy saldrá. Después, que expliquen con sus palabras por qué la accuracy con barajado es falsa y la de la validación temporal es la real.
 
 ## Unidad 10. Volatilidad agrupada y gestión del riesgo
 
-**Idea clave:** no se puede saber si la bolsa subirá el mes que viene, pero sí, en parte, cuánto se va a mover. El riesgo es más predecible que la rentabilidad.
+**Idea clave:** la dirección del mercado es difícil de predecir de forma estable. La volatilidad presenta a menudo persistencia, pero la ventaja de un modelo frente a un baseline debe medirse y no darse por supuesta.
 
 **Volatilidad agrupada (*volatility clustering*).** Los días agitados vienen en rachas: tras un día de grandes movimientos suelen llegar más, y los periodos tranquilos también duran. Se observa en todos los mercados y fue la base del modelo ARCH de Robert Engle, Nobel de Economía en 2003. Su versión generalizada, GARCH(1,1), modela la varianza de mañana como mezcla de una constante, el último shock y la varianza de hoy:
 
@@ -263,9 +271,9 @@ $$
 
 **Para qué sirve predecirla.** Los profesionales la usan para dimensionar posiciones, fijar límites de pérdida y valorar opciones. Una medida típica es el *Value at Risk* (VaR): la pérdida que no se supera con un 95 % o 99 % de probabilidad en un periodo dado.
 
-**Para el inversor particular.** No hace falta predecir nada. Basta con elegir de antemano una asignación cuyas caídas pueda soportar (unidad 7). La volatilidad alta de una crisis no es una señal para vender, sino el precio de la rentabilidad a largo plazo.
+**Para el análisis de riesgo.** Una previsión de volatilidad no indica dirección ni determina por sí sola una decisión; puede servir para diseñar y evaluar límites de exposición, con costes y restricciones explícitos.
 
-**En el notebook:** la Parte D predice la volatilidad de los 20 días siguientes con un modelo lineal y Gradient Boosting, y compara su R² fuera de muestra con un modelo ingenuo. A diferencia de la Parte C, aquí el R² sí sale claramente positivo.
+**En el notebook:** la Parte D evalúa modelos de volatilidad frente a persistencia histórica. Interpretad los resultados del test reservado: un R² positivo no garantiza superar al baseline ni obtener utilidad financiera.
 
 **Para el aula:** pregunta clave de cualquier proyecto de ML: ¿tiene señal este problema? Comparad el R² de la Parte D con la accuracy frente al baseline de la Parte C y discutid qué diferencia a un problema predecible de uno que no lo es.
 
@@ -273,7 +281,7 @@ $$
 
 **Idea clave:** en Gipuzkoa el IRPF es foral, con normas propias distintas de las del resto de España. Para un inversor a largo plazo, lo importante es cuándo se paga y cómo aplazarlo legalmente.
 
-**Base del ahorro.** Las ganancias por vender fondos o acciones, los dividendos y los intereses tributan en la base del ahorro, separada de la del sueldo. Desde 2026, la escala foral del ahorro en Gipuzkoa va del 19 % al 28 %, según el importe ([Cuatrecasas](https://www.cuatrecasas.com/resources/pais-vasco-personas-fisicas-text-682f4962b2782669451928.pdf), [TaxDown](https://taxdown.es/gipuzkoa-declaracion-renta/tramos-irpf-gipuzkoa-2026)). La escala exacta por tramos debe consultarse en la Hacienda Foral de Gipuzkoa.
+**Base del ahorro.** Las ganancias patrimoniales, dividendos e intereses pueden integrarse en la base del ahorro según la normativa aplicable. Consultad los tramos vigentes, compensaciones y excepciones en [Hacienda Foral de Gipuzkoa](https://www.gipuzkoa.eus/es/web/ogasuna). No extrapolar un tipo a toda la base.
 
 **Cuándo se paga.**
 
@@ -283,16 +291,16 @@ $$
 | Vendes con ganancia | Sí, por la ganancia, en la base del ahorro |
 | Vendes con pérdida | Se puede compensar con otras ganancias, con límites |
 | Cobras un dividendo | Sí, ese año, con retención a cuenta |
-| Traspasas de un fondo a otro | No: la ganancia se aplaza hasta el reembolso final |
-| Vendes un ETF para comprar otro | Sí: un ETF no admite traspaso |
+| Traspasas entre fondos elegibles | Diferimiento si se cumplen los requisitos legales y no se dispone del dinero |
+| Vendes un ETF para comprar otro | En general, se computa la ganancia o pérdida realizada; comprobar normativa |
 
-**Fondos de acumulación y de distribución.** Los de acumulación reinvierten los dividendos dentro del fondo y no generan tributación anual. Los de distribución los reparten y tributan cada año. Para el largo plazo, la acumulación aplaza impuestos y deja trabajar el interés compuesto.
+**Fondos de acumulación y de distribución.** Los de acumulación reinvierten los dividendos; en general no generan una distribución anual al partícipe, aunque existen impuestos y reglas específicas. Los de distribución los reparten y tributan cada año. Para el largo plazo, la acumulación aplaza impuestos y deja trabajar el interés compuesto.
 
-**EPSV.** Las Entidades de Previsión Social Voluntaria son el equivalente vasco de los planes de pensiones. Lo aportado reduce la base general del IRPF, con límites anuales, y se ahorra al tipo marginal del sueldo. A cambio, el dinero queda inmovilizado hasta la jubilación o los supuestos de rescate, y tributa al cobrarlo.
+**EPSV.** Las Entidades de Previsión Social Voluntaria son instrumentos de previsión social del País Vasco. Las aportaciones y prestaciones pueden tener tratamiento fiscal específico según requisitos, límites, contingencias y modalidad; consultad la normativa foral y el reglamento del producto.
 
 *Resumen orientativo, no asesoramiento fiscal. Límites y tipos cambian cada año: consultad siempre [Gipuzkoako Ogasuna / Hacienda Foral de Gipuzkoa](https://www.gipuzkoa.eus/es/web/ogasuna).*
 
-**Para el aula:** calculad cuánto impuesto se paga al vender un fondo comprado por 10.000 € que vale 25.000 €, usando el tramo mínimo del 19 %. Después, discutid por qué aplazar ese pago 20 años mediante traspasos tiene un valor económico.
+**Para el aula:** un fondo se compró por 10.000 € y se reembolsa por 25.000 €. Calculad la ganancia antes de gastos y el impuesto en un ejemplo ficticio con tipo único del 19 % (no es la liquidación real). Después calculad por tramos utilizando la norma oficial del ejercicio y discutid el diferimiento condicionado.
 
 ## Glosario trilingüe
 

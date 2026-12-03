@@ -1,6 +1,11 @@
-yfinance
-pandas>=2.2
-numpy
-matplotlib
-scikit-learn
-jupyter
+# Rangos compatibles; no constituyen un lockfile exacto.
+yfinance>=0.2.54,<2
+pandas>=2.2,<3
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+scikit-learn>=1.4,<2
+jupyter>=1,<2
+markdown>=3.6,<4
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+scipy>=1.11,<2

@@ -7,7 +7,20 @@ Material didáctico para aprender a la vez **educación financiera** y **Machine
 
 Las finanzas son un laboratorio ideal para enseñar las trampas del ML: hay muchos datos gratuitos, mucho ruido y muy poca señal. Con datos reales de mercado, el alumnado comprueba por qué un modelo que parece acertar un 80 % puede no valer nada. Y aprende de paso conceptos que le servirán toda la vida: interés compuesto, costes, riesgo y diversificación.
 
-## Contenido
+## Dos itinerarios · Finanzas & ML Lab
+
+- **Education Lab:** formación financiera y ML para alumnado de FP. Conserva las once unidades y el notebook original revisado.
+- **[Quantitative Finance Lab](profesional/README.md):** para analistas, gestores e inversores. Tres laboratorios reproducibles de carteras, volatilidad y factores. [Web profesional](https://rbarrenago.github.io/finanzas-ml/profesional.html) (disponible al publicar esta versión).
+
+| Laboratorio profesional | Notebook | Colab |
+| --- | --- | --- |
+| P01 Carteras y riesgo | [Jupyter](notebooks/profesional/01_carteras_riesgo.ipynb) | [Abrir](https://colab.research.google.com/github/rbarrenago/finanzas-ml/blob/main/notebooks/profesional/01_carteras_riesgo.ipynb) |
+| P02 Volatilidad walk-forward | [Jupyter](notebooks/profesional/02_volatilidad_walk_forward.ipynb) | [Abrir](https://colab.research.google.com/github/rbarrenago/finanzas-ml/blob/main/notebooks/profesional/02_volatilidad_walk_forward.ipynb) |
+| P03 Factores point-in-time | [Jupyter](notebooks/profesional/03_factores_point_in_time.ipynb) | [Abrir](https://colab.research.google.com/github/rbarrenago/finanzas-ml/blob/main/notebooks/profesional/03_factores_point_in_time.ipynb) |
+
+Los laboratorios profesionales usan datos sintéticos por defecto, permiten CSV locales y no constituyen un sistema de trading. El material del aula usa precios ajustados en USD, sin conversión EUR, o unidades ficticias cuando no hay datos reales.
+
+## Contenido del aula
 
 | Recurso | Qué es |
 | --- | --- |
@@ -43,7 +56,8 @@ Si no hay conexión a Yahoo Finance, el notebook genera datos sintéticos para q
 ## Estructura del repositorio
 
 ```
-├── notebooks/   notebook práctico
+├── notebooks/   notebook del aula y tres laboratorios profesionales
+├── profesional/ guía profesional y ficha de investigación
 ├── teoria/      teoría en Markdown e imágenes
 ├── docs/        web de GitHub Pages (generada)
 └── scripts/     build_site.py: regenera docs/ a partir de teoria/

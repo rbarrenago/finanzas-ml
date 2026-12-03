@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantitative Finance Lab · Finanzas y ML</title>
+<meta name="description" content="Laboratorio de finanzas cuantitativas y Machine Learning para profesionales.">
+<script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)']] } };</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+  :root { --texto:#1f2328; --suave:#59636e; --borde:#d1d9e0; --fondo-alt:#f6f8fa; --acento:#2a6fdb; }
+  @media (prefers-color-scheme: dark) {
+    :root { --texto:#e6edf3; --suave:#9198a1; --borde:#3d444d; --fondo-alt:#151b23; --acento:#4c8df6; }
+    body { background:#0d1117; }
+    img { background:#fff; border-radius:6px; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; font:17px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--texto); }
+  header { border-bottom:1px solid var(--borde); background:var(--fondo-alt); }
+  .barra { max-width:860px; margin:0 auto; padding:14px 20px; display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .barra strong { margin-right:auto; }
+  .boton { display:inline-block; padding:6px 12px; border:1px solid var(--borde); border-radius:6px; text-decoration:none; color:var(--texto); font-size:15px; }
+  .boton.principal { background:var(--acento); border-color:var(--acento); color:#fff; }
+  main { max-width:860px; margin:0 auto; padding:8px 20px 60px; }
+  h1 { font-size:2rem; line-height:1.25; }
+  h2 { margin-top:2.4em; padding-bottom:.3em; border-bottom:1px solid var(--borde); }
+  a { color:var(--acento); }
+  table { border-collapse:collapse; width:100%; margin:1em 0; font-size:15px; display:block; overflow-x:auto; }
+  th, td { border:1px solid var(--borde); padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--fondo-alt); }
+  code { background:var(--fondo-alt); padding:.1em .35em; border-radius:4px; font-size:.9em; }
+  blockquote { margin:1em 0; padding:.4em 1em; border-left:4px solid var(--acento); background:var(--fondo-alt); color:var(--suave); }
+  img { max-width:100%; height:auto; }
+  .math { overflow-x:auto; }
+  footer { max-width:860px; margin:0 auto; padding:20px; color:var(--suave); font-size:14px; border-top:1px solid var(--borde); }
+</style>
+</head>
+<body>
+<header><div class="barra">
+  <strong>Finanzas y Machine Learning</strong>
+  <a class="boton principal" href="https://colab.research.google.com/github/rbarrenago/finanzas-ml/blob/main/notebooks/inversion_y_machine_learning.ipynb">Notebook del aula en Colab</a>
+  <a class="boton" href="https://github.com/rbarrenago/finanzas-ml/blob/main/notebooks/inversion_y_machine_learning.ipynb">Notebook del aula</a>
+  <a class="boton" href="index.html">Aula</a>
+  <a class="boton" href="profesional.html">Laboratorio profesional</a>
+  <a class="boton" href="https://github.com/rbarrenago/finanzas-ml">Repositorio</a>
+</div></header>
+<main>
+<p class="barra"><a href="https://colab.research.google.com/github/rbarrenago/finanzas-ml/blob/main/notebooks/profesional/01_carteras_riesgo.ipynb">P01 en Colab</a> · <a href="https://colab.research.google.com/github/rbarrenago/finanzas-ml/blob/main/notebooks/profesional/02_volatilidad_walk_forward.ipynb">P02 en Colab</a> · <a href="https://colab.research.google.com/github/rbarrenago/finanzas-ml/blob/main/notebooks/profesional/03_factores_point_in_time.ipynb">P03 en Colab</a></p><h1 id="quantitative-finance-lab--finanzas--ml">Quantitative Finance Lab · Finanzas &amp; ML</h1>
+<p>Itinerario para analistas, gestores e inversores con conocimientos financieros. No exige experiencia previa en programación avanzada: cada laboratorio traduce una pregunta financiera a un problema reproducible en Python. El objetivo no es producir señales de compra, sino evaluar si un modelo añade valor medible frente a una alternativa sencilla.</p>
+<h2 id="laboratorios-disponibles">Laboratorios disponibles</h2>
+<table>
+<thead>
+<tr>
+<th>Laboratorio</th>
+<th>Pregunta financiera</th>
+<th>Entregable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/rbarrenago/finanzas-ml/blob/main/notebooks/profesional/01_carteras_riesgo.ipynb">P01 · Carteras y riesgo</a></td>
+<td>¿Qué riesgo asumo y cómo cambia en un shock?</td>
+<td>Comparativa de carteras, VaR/ES, drawdown, stress y costes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rbarrenago/finanzas-ml/blob/main/notebooks/profesional/02_volatilidad_walk_forward.ipynb">P02 · Volatilidad y validación temporal</a></td>
+<td>¿Aporta ML información sobre el riesgo futuro?</td>
+<td>Forecast fuera de muestra, MAE, QLIKE, estrategia ilustrativa y sensibilidad a costes</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rbarrenago/finanzas-ml/blob/main/notebooks/profesional/03_factores_point_in_time.ipynb">P03 · Factores y ranking de activos</a></td>
+<td>¿Añaden los modelos información frente a un score fundamental?</td>
+<td>Ranking mensual, IC de Spearman, cartera top-k y comparación neta</td>
+</tr>
+</tbody>
+</table>
+<p>Los tres funcionan sin conexión con datos <strong>sintéticos</strong> de semilla fija. No representan ninguna empresa ni demuestran rentabilidad real. P01 y P02 aceptan CSV local de precios ajustados; P03 acepta un panel <em>point-in-time</em> con el contrato descrito en el notebook. Los CSV reales deben obtenerse de una fuente autorizada. No se distribuyen cotizaciones de proveedores.</p>
+<h2 id="marco-de-trabajo-profesional">Marco de trabajo profesional</h2>
+<ol>
+<li><strong>Mandato</strong>: horizonte, divisa, universo invertible, liquidez, límites de riesgo, apalancamiento, benchmark y costes antes de investigar.</li>
+<li><strong>Datos</strong>: timestamp de disponibilidad (no fecha del balance), revisiones históricas, acciones corporativas, activos desaparecidos, universo histórico, moneda y calendario común. Conservar instantáneas y hashes.</li>
+<li><strong>Hipótesis</strong>: mecanismo económico plausible, variable objetivo, frecuencia, métrica y criterio para rechazar el modelo. Registrar también experimentos fallidos.</li>
+<li><strong>Validación</strong>: desarrollo, validación temporal y test final intacto; hueco/purga para etiquetas solapadas; transformaciones ajustadas exclusivamente con entrenamiento. No reutilizar el test para modificar el modelo.</li>
+<li><strong>Ejecución</strong>: siguiente precio operable, spread, comisiones, slippage, impacto, financiación, turnover, impuestos cuando proceda y límites de capacidad.</li>
+<li><strong>Decisión</strong>: comparar rendimiento neto, riesgo, exposición y estabilidad con benchmarks; incertidumbre de las métricas; posibilidad de no desplegar.</li>
+<li><strong>Monitorización</strong>: data drift, degradación de señal, calidad de datos, exposición, límites y criterios de suspensión. Mantener revisión humana.</li>
+</ol>
+<h2 id="métricas-que-conviene-separar">Métricas que conviene separar</h2>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th>Qué mide</th>
+<th>Advertencia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CAGR</td>
+<td>Crecimiento geométrico anualizado</td>
+<td>No resume el riesgo</td>
+</tr>
+<tr>
+<td>Sharpe</td>
+<td>Exceso de rentabilidad por unidad de volatilidad</td>
+<td>Declarar tipo libre de riesgo y frecuencia; la autocorrelación distorsiona</td>
+</tr>
+<tr>
+<td>Maximum drawdown</td>
+<td>Pérdida máxima desde un pico</td>
+<td>Depende de la trayectoria y del periodo</td>
+</tr>
+<tr>
+<td>VaR / Expected Shortfall</td>
+<td>Cuantil de pérdida / media en la cola</td>
+<td>Indicar horizonte, confianza y método; no son límites garantizados</td>
+</tr>
+<tr>
+<td>Tracking error</td>
+<td>Volatilidad del retorno activo</td>
+<td>Benchmark comparable, misma divisa y fechas</td>
+</tr>
+<tr>
+<td>Information coefficient (IC)</td>
+<td>Asociación entre score y rendimiento futuro</td>
+<td>Evitar agrupar observaciones dependientes como si fueran independientes</td>
+</tr>
+<tr>
+<td>QLIKE</td>
+<td>Pérdida para forecasts de varianza</td>
+<td>Exige predicciones estrictamente positivas</td>
+</tr>
+</tbody>
+</table>
+<h2 id="roadmap-pendiente-de-implementar">Roadmap (pendiente de implementar)</h2>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th>Técnicas</th>
+<th>Criterio de aceptación</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P04 · Asignación robusta</td>
+<td>Ledoit-Wolf, mínima varianza, risk parity, restricciones</td>
+<td>Comparativa walk-forward con pesos iguales y costes</td>
+</tr>
+<tr>
+<td>P05 · Regímenes de mercado</td>
+<td>Clustering, HMM, detección de cambios</td>
+<td>Regímenes estimados solo con información disponible; estabilidad temporal</td>
+</tr>
+<tr>
+<td>P06 · Valoración y análisis de empresas</td>
+<td>DCF, múltiplos, NLP de informes, modelos de escenarios</td>
+<td>Trazabilidad de fuentes, sensibilidad y ausencia de fuga por fecha de publicación</td>
+</tr>
+<tr>
+<td>P07 · Renta fija y macro</td>
+<td>Duración, convexidad, curvas, factores y vintages macro</td>
+<td>Riesgo por movimientos de curva y escenarios, datos conocidos a la fecha</td>
+</tr>
+<tr>
+<td>P08 · Validación avanzada</td>
+<td>Purged CV, bootstrap de bloques, múltiples hipótesis</td>
+<td>Test final no reutilizado, intervalos y registro de todas las pruebas</td>
+</tr>
+<tr>
+<td>P09 · Reinforcement Learning</td>
+<td>MDP, costes, restricciones, comparación con políticas fijas</td>
+<td>Evaluación fuera de muestra, robustez y abstención; sin dinero real</td>
+</tr>
+</tbody>
+</table>
+<h2 id="plantilla-de-informe-de-inversión-cuantitativa">Plantilla de informe de inversión cuantitativa</h2>
+<p>Usar <a href="https://github.com/rbarrenago/finanzas-ml/blob/main/profesional/ficha-investigacion.md">la ficha de investigación</a> antes de cada experimento. Un resultado negativo es una conclusión válida. El éxito de la investigación no depende de batir un índice.</p>
+<h2 id="fuentes-de-referencia-y-datos">Fuentes de referencia y datos</h2>
+<ul>
+<li><a href="https://www.cnmv.es/">CNMV</a> y <a href="https://www.bde.es/">Banco de España</a>: documentación financiera y riesgos.</li>
+<li><a href="https://data.ecb.europa.eu/">ECB Data Portal</a>, <a href="https://fred.stlouisfed.org/">FRED</a> y <a href="https://alfred.stlouisfed.org/">ALFRED</a>: macro y series con revisiones; comprobar fecha de publicación y licencia.</li>
+<li><a href="https://www.sec.gov/edgar/search/">SEC EDGAR</a>: informes empresariales y fechas de publicación.</li>
+<li><a href="https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html">Kenneth French Data Library</a>: factores académicos, revisar metodología y condiciones de uso.</li>
+<li>Marcos López de Prado, <em>Advances in Financial Machine Learning</em>; Antti Ilmanen, <em>Expected Returns</em>; Robert Engle, ARCH/GARCH.</li>
+</ul>
+<p>Material de investigación y formación, no asesoramiento financiero, fiscal ni señal de inversión. No se conecta a bróker ni opera con dinero real. Para uso profesional real se requieren datos auditados, revisión independiente y controles adicionales.</p>
+</main>
+<footer>Material educativo, no asesoramiento financiero. Contenido bajo licencia CC BY 4.0 · <a href="https://github.com/rbarrenago/finanzas-ml">https://github.com/rbarrenago/finanzas-ml</a></footer>
+</body>
+</html>

@@ -90,6 +90,8 @@ PLANTILLA = """<!DOCTYPE html>
   <strong>Finanzas y Machine Learning</strong>
   <a class="boton principal" href="{colab}">Abrir el notebook en Colab</a>
   <a class="boton" href="{notebook}">Ver el notebook</a>
+  <a class="boton" href="index.html">Aula</a>
+  <a class="boton" href="profesional.html">Laboratorio profesional</a>
   <a class="boton" href="{repo}">Repositorio</a>
 </div></header>
 <main>
@@ -116,6 +118,20 @@ def main():
         encoding="utf-8",
     )
     print(f"Generado {DESTINO.relative_to(RAIZ)}")
+    pro = (RAIZ / "profesional" / "README.md").read_text(encoding="utf-8")
+    pro = pro.replace("../notebooks/profesional/", f"{URL_REPO}/blob/{RAMA}/notebooks/profesional/")
+    pro = pro.replace("(ficha-investigacion.md)", f"({URL_REPO}/blob/{RAMA}/profesional/ficha-investigacion.md)")
+    pro, formulas = proteger_formulas(pro)
+    conv = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "sane_lists"], extension_configs={"toc": {"slugify": slug_github}})
+    body = restaurar_formulas(conv.convert(pro), formulas)
+    # Añadir enlaces directos a Colab de los tres laboratorios.
+    names = ["01_carteras_riesgo", "02_volatilidad_walk_forward", "03_factores_point_in_time"]
+    links = " · ".join(f'<a href="https://colab.research.google.com/github/{USUARIO}/{REPO}/blob/{RAMA}/notebooks/profesional/{name}.ipynb">P{i:02d} en Colab</a>' for i,name in enumerate(names,1))
+    body = '<p class="barra">' + links + '</p>' + body
+    page = PLANTILLA.format(contenido=body, colab=URL_COLAB, notebook=URL_NOTEBOOK, repo=URL_REPO)
+    page = page.replace("Finanzas para programadores: teoría para el aula", "Quantitative Finance Lab · Finanzas y ML").replace("Abrir el notebook en Colab", "Notebook del aula en Colab").replace("Ver el notebook", "Notebook del aula")
+    page = page.replace("Teoría financiera y trampas del Machine Learning en finanzas, con notebook práctico para FP.", "Laboratorio de finanzas cuantitativas y Machine Learning para profesionales.")
+    (DESTINO.parent / "profesional.html").write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":
